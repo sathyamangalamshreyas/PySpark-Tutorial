@@ -1,0 +1,2717 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "setup",
+      "code_hash": "6ca0b4d3780fb071b1219d9731eb31e7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hbol",
+      "code_hash": "759ee239bc20c85b70fd51766520a507",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"pyspark-tutorial\">PySpark Tutorial</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "cc3927bc93f4caadc2bb7c7c245264c4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h4 id=\"configuration\">Configuration</h4></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "1f7c06ce5a7508d266e1e35ac77151bd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "a3c566ee7547402385e2984a921d1d4a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h4 id=\"dataframes-in-spark\">Dataframes in Spark</h4>\n<ul>\n<li>Dataframes in Spark are split into partitions and they are immutable</li>\n<li>Every transformation returns a new dataframe</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "ffd59dc9e0e459c715eef4e42dcdb8bc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "WARNING: Using incubator modules: jdk.incubator.vector\nUsing Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties\nSetting default log level to \"WARN\".\nTo adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n26/11/29 13:49:25 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "PKri",
+      "code_hash": "c554ee8adaf261453ccb53057bacd169",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "19c8fd6a79a291ad582bf8b317b91d23",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+--------+------+-----------+------+\n|order_id|  city|   category|amount|\n+--------+------+-----------+------+\n|       1|Lahore|Electronics| 120.5|\n|       2|Austin|      Books|  18.0|\n|       3|Berlin|       Home| 64.25|\n|       4|Lahore|      Books|  22.0|\n+--------+------+-----------+------+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "4cab31dfeeb1a7822f231ee8996e9bd2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "root\n |-- order_id: long (nullable = true)\n |-- city: string (nullable = true)\n |-- category: string (nullable = true)\n |-- amount: double (nullable = true)\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "df11f3572b8ac0be99e4066635a684ee",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Rows: 4, Columns: ['order_id', 'city', 'category', 'amount']\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "e4354f8e753090a737f40450ef9251fd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "e48f339e6d23463020442371f2ffd09a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='Kclp-0' random-id='a5ed21f3-5e13-7abf-2934-23072f426b7f'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;order_id&#92;&quot;:1,&#92;&quot;city&#92;&quot;:&#92;&quot;Lahore&#92;&quot;,&#92;&quot;category&#92;&quot;:&#92;&quot;Electronics&#92;&quot;,&#92;&quot;amount&#92;&quot;:120.5},{&#92;&quot;order_id&#92;&quot;:2,&#92;&quot;city&#92;&quot;:&#92;&quot;Austin&#92;&quot;,&#92;&quot;category&#92;&quot;:&#92;&quot;Books&#92;&quot;,&#92;&quot;amount&#92;&quot;:18.0},{&#92;&quot;order_id&#92;&quot;:3,&#92;&quot;city&#92;&quot;:&#92;&quot;Berlin&#92;&quot;,&#92;&quot;category&#92;&quot;:&#92;&quot;Home&#92;&quot;,&#92;&quot;amount&#92;&quot;:64.25},{&#92;&quot;order_id&#92;&quot;:4,&#92;&quot;city&#92;&quot;:&#92;&quot;Lahore&#92;&quot;,&#92;&quot;category&#92;&quot;:&#92;&quot;Books&#92;&quot;,&#92;&quot;amount&#92;&quot;:22.0}]&quot;' data-total-rows='4' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;order_id&quot;,[&quot;integer&quot;,&quot;Int32&quot;]],[&quot;city&quot;,[&quot;string&quot;,&quot;String&quot;]],[&quot;category&quot;,[&quot;string&quot;,&quot;String&quot;]],[&quot;amount&quot;,[&quot;number&quot;,&quot;Float64&quot;]]]' data-selection='&quot;multi&quot;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "1e18f379b85080000f9f3a5f0b2ab0c4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "root\n |-- order_id: integer (nullable = true)\n |-- city: string (nullable = true)\n |-- category: string (nullable = true)\n |-- amount: double (nullable = true)\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "162125a1a7f24b9eafe4a9c131f8f1f2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+------------+-----+\n|partition_id|count|\n+------------+-----+\n|           0|    2|\n|           1|    2|\n+------------+-----+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "26337ebbb103d4c35059fef3976d5284",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+--------+------+-----------+------+\n|order_id|  city|   category|amount|\n+--------+------+-----------+------+\n|       1|Lahore|Electronics| 120.5|\n|       3|Berlin|       Home| 64.25|\n+--------+------+-----------+------+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "iLit",
+      "code_hash": "90313ade5c052eb8f0074736a0397704",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "partitions: 2\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "0eee6ae8886561788dfeb58a26271eb3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"read-data-files\">Read data files</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "48c53d020a2a7dcf1f5deae179edf1c2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "120541047cb668f9d552b519bdbeb953",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "root\n |-- order_id: integer (nullable = true)\n |-- order_ts: timestamp (nullable = true)\n |-- customer_id: integer (nullable = true)\n |-- product_id: string (nullable = true)\n |-- quantity: integer (nullable = true)\n |-- status: string (nullable = true)\n |-- updated_at: timestamp (nullable = true)\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "1accb35a964546b49a8529fd3f7e1593",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Order rows: 322,300\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "4453a13bf7e3bcd246b96db0fc365542",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='Vxnm-0' random-id='e26c4efd-da81-ead5-c734-5cd0c12bb157'><marimo-dataframe data-initial-value='{&quot;transforms&quot;:[]}' data-label='null' data-columns='[[&quot;order_id&quot;,&quot;integer&quot;,&quot;Int32&quot;],[&quot;order_ts&quot;,&quot;datetime&quot;,&quot;Datetime(time_unit=&#x27;us&#x27;, time_zone=&#x27;UTC&#x27;)&quot;],[&quot;customer_id&quot;,&quot;integer&quot;,&quot;Int32&quot;],[&quot;product_id&quot;,&quot;string&quot;,&quot;String&quot;],[&quot;quantity&quot;,&quot;integer&quot;,&quot;Int32&quot;],[&quot;status&quot;,&quot;string&quot;,&quot;String&quot;],[&quot;updated_at&quot;,&quot;datetime&quot;,&quot;Datetime(time_unit=&#x27;us&#x27;, time_zone=&#x27;UTC&#x27;)&quot;]]' data-dataframe-name='&quot;orders&quot;' data-page-size='10' data-show-download='true' data-download-json-ensure-ascii='true' data-lazy='true'></marimo-dataframe></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "77b06fefd91e47f66c628739ec453c08",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "fdce56b00d882d8ad2e5967353ef8776",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "root\n |-- category: string (nullable = true)\n |-- name: string (nullable = true)\n |-- price: double (nullable = true)\n |-- product_id: string (nullable = true)\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "11fc64fefa08fcf3dcc5baa9f710b641",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+-----------+------------------+------+----------+\n|category   |name              |price |product_id|\n+-----------+------------------+------+----------+\n|Home       |Home item 1       |160.5 |P001      |\n|Electronics|Electronics item 2|630.66|P002      |\n|Electronics|Electronics item 3|283.44|P003      |\n+-----------+------------------+------+----------+\nonly showing top 3 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "2f9fc5cface9e0b3bdb652660bffc34f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "cb9f4f154225ad5ab68aa6613117775b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Customers rows: 2020\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "9585e400f09bc2d3f4402bb3394c626c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"convert-to-parquet-format\">Convert to Parquet format</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "974e6690fc0149df2286a85675116d41",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "\r[Stage 24:>                                                         (0 + 2) / 2]\r\r                                                                                \r",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "74f043214a68046a074420b8e03b80c4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "739188682c2fea2ff75b7b8683a40ecc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Parquet Rows: 322,300\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "a1075eeda058abff414e43ea1ade7991",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "root\n |-- order_id: integer (nullable = true)\n |-- order_ts: timestamp (nullable = true)\n |-- customer_id: integer (nullable = true)\n |-- product_id: string (nullable = true)\n |-- quantity: integer (nullable = true)\n |-- status: string (nullable = true)\n |-- updated_at: timestamp (nullable = true)\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "NCOB",
+      "code_hash": "35ce99ceba45c4956b517aa48b8b1efd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>20M\tdata/raw/orders\n7.0M\tdata/demo/orders_parquet\n</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aqbW",
+      "code_hash": "1555252d331bcf32892ccc5b3ebf59ec",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"define-schemas-and-read-files\">Define Schemas and Read files</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TRpd",
+      "code_hash": "841d4ca711fb9858ae99055620a9cc55",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TXez",
+      "code_hash": "85999207d9ecdf6578374208d2e114b5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "dNNg",
+      "code_hash": "4c69f75bd8e599d0921f9d58662e211f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "yCnT",
+      "code_hash": "a9ff3c2af45a704824815c06b6ec3eea",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wlCL",
+      "code_hash": "f6f31eb22d00b066f2f6fb30742657b4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "kqZH",
+      "code_hash": "2ebc21de3d30690c1522ceac6961633a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wAgl",
+      "code_hash": "fbe0c43e4d47a0848b6f6c6a8fd6642f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "root\n |-- order_id: long (nullable = true)\n |-- order_ts: timestamp (nullable = true)\n |-- customer_id: integer (nullable = true)\n |-- product_id: string (nullable = true)\n |-- quantity: integer (nullable = true)\n |-- status: string (nullable = true)\n |-- updated_at: timestamp (nullable = true)\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "rEll",
+      "code_hash": "f1ed1d042f9603ccd59348b8aad5013e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "root\n |-- customer_id: integer (nullable = true)\n |-- name: string (nullable = true)\n |-- city: string (nullable = true)\n |-- signup_date: date (nullable = true)\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "dGlV",
+      "code_hash": "b1df1b1675249ee935148531df959e64",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "orders with schema: \t\t322,300, \ncustomers with schema: \t\t2,020, \nproducts with schema: \t\t40\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "SdmI",
+      "code_hash": "06ad76bffa04f09387b3cae9bdb3d140",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"bad-orders\">Bad orders</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lgWD",
+      "code_hash": "eafb423102c0292a56b4c9e3ea087514",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "yOPj",
+      "code_hash": "b38e5900939a48877883a4dfe290161a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h4 id=\"because-of-permissive-mode-the-bad-records-are-shown-as-null\">Because of <strong>Permissive mode</strong>, the bad records are shown as NULL</h4></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "fwwy",
+      "code_hash": "265690b8e789856334ce49170cc099fd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+--------+-------------------+-----------+----------+--------+------+-------------------+\n|order_id|           order_ts|customer_id|product_id|quantity|status|         updated_at|\n+--------+-------------------+-----------+----------+--------+------+-------------------+\n|       1|2026-10-01 10:00:00|          5|      P001|       2|  paid|2026-10-01 10:00:00|\n|       2|2026-10-01 11:00:00|          6|      P002|    NULL|  paid|2026-10-01 11:00:00|\n|       3|               NULL|          7|      P003|       1|  paid|2026-10-01 12:00:00|\n+--------+-------------------+-----------+----------+--------+------+-------------------+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "LJZf",
+      "code_hash": "248f30ac242851ca5d318677e6ae5595",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h4 id=\"new-schema-to-show-corrupt-records-explicitly\">New schema to show corrupt records explicitly</h4></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "urSm",
+      "code_hash": "1811edfb65f30196fe9d3cb79a88482f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "jxvo",
+      "code_hash": "ff443a737bff89845f4f9c6ba3804609",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "mWxS",
+      "code_hash": "77b2ec9a583ec27ba4a8496713d420b5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+--------+-------------------+-----------+----------+--------+------+-------------------+--------------------+\n|order_id|           order_ts|customer_id|product_id|quantity|status|         updated_at|            _corrupt|\n+--------+-------------------+-----------+----------+--------+------+-------------------+--------------------+\n|       1|2026-10-01 10:00:00|          5|      P001|       2|  paid|2026-10-01 10:00:00|                NULL|\n|       2|2026-10-01 11:00:00|          6|      P002|    NULL|  paid|2026-10-01 11:00:00|2,2026-10-01 11:0...|\n|       3|               NULL|          7|      P003|       1|  paid|2026-10-01 12:00:00|3,yesterday,7,P00...|\n+--------+-------------------+-----------+----------+--------+------+-------------------+--------------------+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "CcZR",
+      "code_hash": "928c68c7b80d1f34b7f37b5d188437ba",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "YWSi",
+      "code_hash": "73faf7790adb2bf232e8967d1d6eb32f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+--------+----------------------------------------------------------+\n|order_id|_corrupt                                                  |\n+--------+----------------------------------------------------------+\n|2       |2,2026-10-01 11:00:00,6,P002,oops,paid,2026-10-01 11:00:00|\n|3       |3,yesterday,7,P003,1,paid,2026-10-01 12:00:00             |\n+--------+----------------------------------------------------------+\n\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "26/11/29 13:49:32 ERROR Executor: Exception in task 0.0 in stage 41.0 (TID 42)\norg.apache.spark.SparkException: [FAILED_READ_FILE.NO_HINT] Encountered error while reading file file:///opt/spark/data/bad_orders.csv.  SQLSTATE: KD001\n\tat org.apache.spark.sql.errors.QueryExecutionErrors$.cannotReadFilesError(QueryExecutionErrors.scala:920)\n\tat org.apache.spark.sql.execution.datasources.v2.FileDataSourceV2$.attachFilePath(FileDataSourceV2.scala:142)\n\tat org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:153)\n\tat scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)\n\tat org.apache.spark.sql.execution.SparkPlan.$anonfun$getByteArrayRdd$2(SparkPlan.scala:418)\n\tat org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:960)\n\tat org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:960)\n\tat org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:57)\n\tat org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:374)\n\tat org.apache.spark.rdd.RDD.iterator(RDD.scala:338)\n\tat org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)\n\tat org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:240)\n\tat org.apache.spark.scheduler.Task.run(Task.scala:147)\n\tat org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:903)\n\tat org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)\n\tat org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)\n\tat org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)\n\tat org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:906)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)\n\tat java.base/java.lang.Thread.run(Thread.java:1583)\nCaused by: org.apache.spark.SparkException: [MALFORMED_RECORD_IN_PARSING.WITHOUT_SUGGESTION] Malformed records are detected in record parsing: [2,1790852400000000,6,P002,null,paid,1790852400000000].\nParse Mode: FAILFAST. To process malformed records as null result, try setting the option 'mode' as 'PERMISSIVE'.  SQLSTATE: 22023\n\tat org.apache.spark.sql.errors.QueryExecutionErrors$.malformedRecordsDetectedInRecordParsingError(QueryExecutionErrors.scala:1617)\n\tat org.apache.spark.sql.catalyst.util.FailureSafeParser.throwMalformedRecordsDetectedInRecordParsingError(FailureSafeParser.scala:92)\n\tat org.apache.spark.sql.catalyst.util.FailureSafeParser.parse(FailureSafeParser.scala:83)\n\tat org.apache.spark.sql.catalyst.csv.UnivocityParser$.$anonfun$parseIterator$2(UnivocityParser.scala:715)\n\tat scala.collection.Iterator$$anon$10.nextCur(Iterator.scala:604)\n\tat scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:618)\n\tat scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)\n\tat org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext0(FileScanRDD.scala:142)\n\tat org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:151)\n\t... 18 more\nCaused by: java.lang.NumberFormatException: For input string: \"oops\"\n\tat java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)\n\tat java.base/java.lang.Integer.parseInt(Integer.java:662)\n\tat java.base/java.lang.Integer.parseInt(Integer.java:778)\n\tat scala.collection.StringOps$.toInt$extension(StringOps.scala:907)\n\tat org.apache.spark.sql.catalyst.csv.UnivocityParser.$anonfun$makeConverter$6(UnivocityParser.scala:200)\n\tat org.apache.spark.sql.catalyst.csv.UnivocityParser.$anonfun$makeConverter$6$adapted(UnivocityParser.scala:200)\n\tat org.apache.spark.sql.catalyst.csv.UnivocityParser.nullSafeDatum(UnivocityParser.scala:323)\n\tat org.apache.spark.sql.catalyst.csv.UnivocityParser.$anonfun$makeConverter$5(UnivocityParser.scala:200)\n\tat org.apache.spark.sql.catalyst.csv.UnivocityParser.org$apache$spark$sql$catalyst$csv$UnivocityParser$$convert(UnivocityParser.scala:426)\n\tat org.apache.spark.sql.catalyst.csv.UnivocityParser.$anonfun$parse$2(UnivocityParser.scala:342)\n\tat org.apache.spark.sql.catalyst.csv.UnivocityParser$.$anonfun$parseIterator$1(UnivocityParser.scala:711)\n\tat org.apache.spark.sql.catalyst.util.FailureSafeParser.parse(FailureSafeParser.scala:60)\n\t... 24 more\n26/11/29 13:49:32 ERROR TaskSetManager: Task 0 in stage 41.0 failed 1 times; aborting job\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "FAILFAST stopped the job: [MALFORMED_RECORD_IN_PARSING.WITHOUT_SUGGESTION]\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "zlud",
+      "code_hash": "2f9d6f3dffec9004c3a440ba5725e8a0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"data-transformations\">Data Transformations</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "tZnO",
+      "code_hash": "fbe0c43e4d47a0848b6f6c6a8fd6642f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "root\n |-- order_id: long (nullable = true)\n |-- order_ts: timestamp (nullable = true)\n |-- customer_id: integer (nullable = true)\n |-- product_id: string (nullable = true)\n |-- quantity: integer (nullable = true)\n |-- status: string (nullable = true)\n |-- updated_at: timestamp (nullable = true)\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "xvXZ",
+      "code_hash": "f6f0ae3e45747c8db6d8d2a8e11543f0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+--------+----------+--------+-------+\n|order_id|product_id|quantity| status|\n+--------+----------+--------+-------+\n|  280001|      P037|       3|   paid|\n|  280002|      P012|       1|   paid|\n|  280003|      P022|       1|   paid|\n|  280004|      P002|       1|shipped|\n|  280005|      P037|       2|   paid|\n+--------+----------+--------+-------+\nonly showing top 5 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "CLip",
+      "code_hash": "bc5747bdc24eefa9d41a8bdaa9e7c965",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "YECM",
+      "code_hash": "02204243b47ae34b03100d130506de4b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "paid orders: 237,911\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "cEAS",
+      "code_hash": "2d50c6af05cc56872bfa23e40abb1381",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Bad Quantity: 3,189\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "iXej",
+      "code_hash": "753acb2e9a8d66a3fc8c8ff0deac02af",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+--------+----------+----+--------+------+------------+\n|order_id|order_date|hour|quantity|  size|order_status|\n+--------+----------+----+--------+------+------------+\n|  280001|2026-10-15|   7|       3| large|        paid|\n|  280002|2026-10-15|  11|       1|normal|        paid|\n|  280003|2026-10-15|  13|       1|normal|        paid|\n|  280004|2026-10-15|  19|       1|normal|     shipped|\n|  280005|2026-10-15|   6|       2|normal|        paid|\n+--------+----------+----+--------+------+------------+\nonly showing top 5 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "EJmg",
+      "code_hash": "ba63570a777355ce7d32e242d5e7a1da",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h4 id=\"string-transformations\">String Transformations</h4></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "UmEG",
+      "code_hash": "d1eeda53cafedca988a4d9f53e998308",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+----------+------------------+-----------+------+\n|product_id|              name|   category| price|\n+----------+------------------+-----------+------+\n|      P001|       Home item 1|       Home| 160.5|\n|      P002|Electronics item 2|Electronics|630.66|\n|      P003|Electronics item 3|Electronics|283.44|\n+----------+------------------+-----------+------+\nonly showing top 3 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "vEBW",
+      "code_hash": "b4fba1f3cf33942f1c4ab6a27d53f87e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+--------+------------------+------+----+\n|    code|              name| price|band|\n+--------+------------------+------+----+\n|HOM-P001|       Home item 1| 160.5| mid|\n|ELE-P002|Electronics item 2|630.66|high|\n|ELE-P003|Electronics item 3|283.44|high|\n|ELE-P004|Electronics item 4|294.33|high|\n|HOM-P005|       Home item 5|245.53|high|\n|SPO-P006|     Sports item 6| 51.85| mid|\n|BOO-P007|      Books item 7| 36.22| low|\n|SPO-P008|     Sports item 8| 52.73| mid|\n|HOM-P009|       Home item 9| 76.35| mid|\n|HOM-P010|      Home item 10| 71.72| mid|\n+--------+------------------+------+----+\nonly showing top 10 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "kLmu",
+      "code_hash": "39ae427c6047b995c86ccf1c1667df61",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h5 id=\"add-a-col-called-weekend-which-is-true-when-the-order_date-falls-on-a-saturday-or-sunday\">Add a col called \"weekend\" which is true when the order_date falls on a saturday or sunday.</h5>\n<ul>\n<li>Use the method f.dayofweek which returns 1 for sunday and 7 for saturday</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "IpqN",
+      "code_hash": "7d6ccada02801ea729c6f3d21e9b926d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+--------+-------------------+-----------+----------+--------+------+-------------------+\n|order_id|           order_ts|customer_id|product_id|quantity|status|         updated_at|\n+--------+-------------------+-----------+----------+--------+------+-------------------+\n|  280001|2026-10-15 07:18:58|       1483|      P037|       3|  paid|2026-10-15 07:18:58|\n|  280002|2026-10-15 11:22:33|       1823|      P012|       1|  paid|2026-10-15 11:22:33|\n|  280003|2026-10-15 13:19:39|       1609|      P022|       1|  paid|2026-10-15 13:19:39|\n+--------+-------------------+-----------+----------+--------+------+-------------------+\nonly showing top 3 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "dxZZ",
+      "code_hash": "99972ff862d6140bce1514da47efc6bd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+-------------------+----------+-----------+-------+\n|           order_ts|      date|day_of_week|weekend|\n+-------------------+----------+-----------+-------+\n|2026-10-11 20:22:10|2026-10-11|          1|   true|\n|2026-10-04 11:31:30|2026-10-04|          1|   true|\n|2026-10-10 11:42:31|2026-10-10|          7|   true|\n|2026-10-03 03:02:09|2026-10-03|          7|   true|\n|2026-10-10 20:54:47|2026-10-10|          7|   true|\n|2026-10-10 09:44:30|2026-10-10|          7|   true|\n|2026-10-11 04:50:12|2026-10-11|          1|   true|\n|2026-10-10 02:01:51|2026-10-10|          7|   true|\n|2026-10-10 03:41:15|2026-10-10|          7|   true|\n|2026-10-03 11:23:31|2026-10-03|          7|   true|\n+-------------------+----------+-----------+-------+\nonly showing top 10 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "dlnW",
+      "code_hash": "637af7a73c7184257153b154ea045f20",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+-------------------+----------+-----------+-------+\n|           order_ts|      date|day_of_week|weekend|\n+-------------------+----------+-----------+-------+\n|2026-10-11 20:22:10|2026-10-11|          1|   true|\n|2026-10-04 11:31:30|2026-10-04|          1|   true|\n|2026-10-10 11:42:31|2026-10-10|          7|   true|\n|2026-10-03 03:02:09|2026-10-03|          7|   true|\n|2026-10-10 20:54:47|2026-10-10|          7|   true|\n|2026-10-10 09:44:30|2026-10-10|          7|   true|\n|2026-10-11 04:50:12|2026-10-11|          1|   true|\n|2026-10-10 02:01:51|2026-10-10|          7|   true|\n|2026-10-10 03:41:15|2026-10-10|          7|   true|\n|2026-10-03 11:23:31|2026-10-03|          7|   true|\n+-------------------+----------+-----------+-------+\nonly showing top 10 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "TTti",
+      "code_hash": "bf8d91cb635032352664899865f51245",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"aggregation\">Aggregation</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RKFZ",
+      "code_hash": "df39ee2d814c8884ba6cb07515bef0fe",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+--------+------+\n|  status| count|\n+--------+------+\n|    paid|237911|\n| shipped| 79718|\n|refunded|  1482|\n+--------+------+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "IaQp",
+      "code_hash": "40b64272e9c8eff60e57fe9aafefd0a9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+----------+------+-----+---------+-------+\n|       day|orders|units|customers|avg_qty|\n+----------+------+-----+---------+-------+\n|2026-10-01| 20161|39972|     1999|   1.98|\n|2026-10-02| 20087|40325|     2000|   2.01|\n|2026-10-03| 20049|40138|     2000|    2.0|\n|2026-10-04| 19990|40097|     2000|   2.01|\n|2026-10-05| 19945|39714|     2000|   1.99|\n|2026-10-06| 19979|40084|     2000|   2.01|\n|2026-10-07| 19943|40021|     2000|   2.01|\n|2026-10-08| 19943|39840|     2000|    2.0|\n|2026-10-09| 19921|39615|     2000|   1.99|\n|2026-10-10| 19926|39781|     2000|    2.0|\n+----------+------+-----+---------+-------+\nonly showing top 10 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "IWgg",
+      "code_hash": "a296d70c083f6ba112cff04c01a72a10",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+----------+-----+-------+--------+\n|       day| paid|shipped|refunded|\n+----------+-----+-------+--------+\n|2026-10-01|14901|   4945|     315|\n|2026-10-02|14817|   5033|     237|\n|2026-10-03|14936|   4933|     180|\n|2026-10-04|14933|   4897|     160|\n|2026-10-05|14835|   5005|     105|\n+----------+-----+-------+--------+\nonly showing top 5 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "fCoF",
+      "code_hash": "96375d147cdc600ab56a04569a332832",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+----------+-----+\n|product_id|units|\n+----------+-----+\n|      P012|15924|\n|      P035|15919|\n|      P004|15913|\n|      P019|15868|\n|      P032|15838|\n+----------+-----+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "LkGn",
+      "code_hash": "c09701cdf2db42ec76dea3ea1d9ef8e2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "distinct customers: 2,001\n\napprox distinct customers: 2,023\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "zVRe",
+      "code_hash": "f76e67815fd19b9d49c91dff0f2c6b55",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"joins\">Joins</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "woaO",
+      "code_hash": "9d449c6b9e230f1498e45ba09c1b812f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "root\n |-- order_id: long (nullable = true)\n |-- order_ts: timestamp (nullable = true)\n |-- customer_id: integer (nullable = true)\n |-- product_id: string (nullable = true)\n |-- quantity: integer (nullable = true)\n |-- status: string (nullable = true)\n |-- updated_at: timestamp (nullable = true)\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "HnMC",
+      "code_hash": "22861ee6be87ac254e92f6c08e508407",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "order total records: 322,300\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "wadT",
+      "code_hash": "adb51ce1e2c4ab6930f99b2c1a57faeb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h4 id=\"default-join-type-in-pyspark-is-inner-join\">Default join type in PySpark is inner join</h4></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "VCRE",
+      "code_hash": "a39a7dcfe3b9d04bd0d59f9d04940403",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "hgqU",
+      "code_hash": "579e1074f372dcece31676289c2499f6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PSUk",
+      "code_hash": "02956970dce017eb95c0cbaf1be1d454",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "mfOT",
+      "code_hash": "54d2a5c65ef53cd5a84bf1d3c8a33e29",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Inner join count: \t314,511, \nLeft join count: \t322,300, \nAnti join count: \t7,789\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "vGiW",
+      "code_hash": "3f4ff31bfa2c8c6e331c6dbedde4e527",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+----------+-----+\n|product_id|count|\n+----------+-----+\n|      P041| 7789|\n+----------+-----+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "SYQT",
+      "code_hash": "9df82617fcd6fb3a0d6a08c1ae061d70",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bMrW",
+      "code_hash": "43c783453d4ff494010eea7a75b2e0c4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PSQn",
+      "code_hash": "15528a07a1f51c59a34022e5a53c0cd5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Orders with a Customer ID: \t315,795 \nJoined Count: \t\t\t\t318,938\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "OfTS",
+      "code_hash": "3eb94ba18a3cefc95806bb74fcf2263a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Duplicate Customer IDs: 20\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "lQxp",
+      "code_hash": "39fb00e83b3e267f0d26e39696f6c5a1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "After removing duplicate customers: 315,795\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Plbk",
+      "code_hash": "aca8e1385f78db4959ec29bbb7593188",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"broadcast-join\">Broadcast Join</h3>\n<ul>\n<li>A broadcast join in Apache Spark is a join operation between two datasets where one of the datasets, often referred to as the \u201csmall\u201d dataset, is small enough to fit entirely in the memory of each worker node in the cluster</li>\n<li>When performing a broadcast join, Spark broadcasts the entire small dataset to all worker nodes before executing the join operation</li>\n<li>This approach can significantly improve the performance of certain types of joins, especially when dealing with a small dataset joining with a much larger one</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "rSYo",
+      "code_hash": "eff30ba4c5cc8518c55dc0a3a6f1ec70",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th style=\"text-align: left;\">Physical Join Strategy</th>\n<th style=\"text-align: left;\">Best Dataset Sizes</th>\n<th style=\"text-align: left;\">Join Condition</th>\n<th style=\"text-align: left;\">Network Shuffle?</th>\n<th style=\"text-align: left;\">Sorting Required?</th>\n<th style=\"text-align: left;\">SQL / DataFrame Hint</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: left;\"><strong>Broadcast Hash (BHJ)</strong></td>\n<td style=\"text-align: left;\">1 Large + 1 Very Small (&lt; 10MB)</td>\n<td style=\"text-align: left;\">Equi-join (<code>=</code>)</td>\n<td style=\"text-align: left;\"><strong>No</strong> (Broadcasts small table)</td>\n<td style=\"text-align: left;\">No</td>\n<td style=\"text-align: left;\"><code>BROADCAST</code></td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Shuffle Hash (SHJ)</strong></td>\n<td style=\"text-align: left;\">1 Large + 1 Medium</td>\n<td style=\"text-align: left;\">Equi-join (<code>=</code>)</td>\n<td style=\"text-align: left;\"><strong>Yes</strong> (Both tables)</td>\n<td style=\"text-align: left;\">No</td>\n<td style=\"text-align: left;\"><code>SHUFFLE_HASH</code></td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Sort-Merge (SMJ)</strong></td>\n<td style=\"text-align: left;\">2 Very Large Datasets</td>\n<td style=\"text-align: left;\">Equi-join (<code>=</code>)</td>\n<td style=\"text-align: left;\"><strong>Yes</strong> (Both tables)</td>\n<td style=\"text-align: left;\"><strong>Yes</strong></td>\n<td style=\"text-align: left;\"><code>MERGE</code></td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Broadcast Nested Loop</strong></td>\n<td style=\"text-align: left;\">1 Large + 1 Very Small</td>\n<td style=\"text-align: left;\">Non-equi (<code>&lt;</code>, <code>&gt;</code>, <code>!=</code>) / Cross</td>\n<td style=\"text-align: left;\"><strong>No</strong> (Broadcasts small table)</td>\n<td style=\"text-align: left;\">No</td>\n<td style=\"text-align: left;\"><code>BROADCAST</code> <em>(used automatically for non-equi)</em></td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Cartesian Product</strong></td>\n<td style=\"text-align: left;\">2 Large Datasets</td>\n<td style=\"text-align: left;\">Non-equi (<code>&lt;</code>, <code>&gt;</code>, <code>!=</code>) / Cross</td>\n<td style=\"text-align: left;\"><strong>Yes</strong> (Full replication)</td>\n<td style=\"text-align: left;\">No</td>\n<td style=\"text-align: left;\"><code>SHUFFLE_REPLICATE_NL</code></td>\n</tr>\n</tbody>\n</table></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "HuZB",
+      "code_hash": "d37293811f276a15fcf5e35566b3ab18",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><ul>\n<li>In modern Spark (3.0+), Adaptive Query Execution is enabled by default</li>\n<li>Even if Spark initially plans a Sort-Merge Join for two large datasets, AQE monitors the actual data sizes at runtime</li>\n<li>If filters shrink one dataset down below the broadcast threshold mid-query, Spark will dynamically switch the Sort-Merge Join into a Broadcast Hash Join on the fly\u2014and automatically split skewed partitions to prevent bottlenecks</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "WfYj",
+      "code_hash": "1446b7a0b516375118bee6e6119c0308",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "== Physical Plan ==\nAdaptiveSparkPlan isFinalPlan=false\n+- Project [product_id#179, order_id#176L, order_ts#177, customer_id#178, quantity#180, status#181, updated_at#182, name#188, category#189, price#190]\n   +- SortMergeJoin [product_id#179], [product_id#187], Inner\n      :- Sort [product_id#179 ASC NULLS FIRST], false, 0\n      :  +- Exchange hashpartitioning(product_id#179, 8), ENSURE_REQUIREMENTS, [plan_id=2165]\n      :     +- Filter isnotnull(product_id#179)\n      :        +- FileScan csv [order_id#176L,order_ts#177,customer_id#178,product_id#179,quantity#180,status#181,updated_at#182] Batched: false, DataFilters: [isnotnull(product_id#179)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/raw/orders], PartitionFilters: [], PushedFilters: [IsNotNull(product_id)], ReadSchema: struct<order_id:bigint,order_ts:timestamp,customer_id:int,product_id:string,quantity:int,status:s...\n      +- Sort [product_id#187 ASC NULLS FIRST], false, 0\n         +- Exchange hashpartitioning(product_id#187, 8), ENSURE_REQUIREMENTS, [plan_id=2166]\n            +- Filter isnotnull(product_id#187)\n               +- FileScan json [product_id#187,name#188,category#189,price#190] Batched: false, DataFilters: [isnotnull(product_id#187)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/raw/products.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(product_id)], ReadSchema: struct<product_id:string,name:string,category:string,price:double>\n\n\n== Physical Plan ==\nAdaptiveSparkPlan isFinalPlan=false\n+- Project [product_id#179, order_id#176L, order_ts#177, customer_id#178, quantity#180, status#181, updated_at#182, name#188, category#189, price#190]\n   +- BroadcastHashJoin [product_id#179], [product_id#187], Inner, BuildRight, false, false\n      :- Filter isnotnull(product_id#179)\n      :  +- FileScan csv [order_id#176L,order_ts#177,customer_id#178,product_id#179,quantity#180,status#181,updated_at#182] Batched: false, DataFilters: [isnotnull(product_id#179)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/raw/orders], PartitionFilters: [], PushedFilters: [IsNotNull(product_id)], ReadSchema: struct<order_id:bigint,order_ts:timestamp,customer_id:int,product_id:string,quantity:int,status:s...\n      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=2197]\n         +- Filter isnotnull(product_id#187)\n            +- FileScan json [product_id#187,name#188,category#189,price#190] Batched: false, DataFilters: [isnotnull(product_id#187)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/raw/products.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(product_id)], ReadSchema: struct<product_id:string,name:string,category:string,price:double>\n\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Ynfw",
+      "code_hash": "02925fda8c660c98d30c990ff4c1628f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"window-functions\">Window Functions</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "LqFA",
+      "code_hash": "179f5c6eebbb45a7f698f3c98da8bed4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><ul>\n<li>The core intuition behind PySpark Window functions is simple: <strong>calculate an aggregate or ranking across a group of related rows without collapsing those rows into a single summary row</strong></li>\n<li>Think of it as giving every row a \"sliding window\" to look at its neighbors while keeping its own identity</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "uDnK",
+      "code_hash": "165b625ed3328830e3df63b7a44c0a27",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>The Core Mental Model: groupBy vs. Window</strong></span>\n<span class=\"paragraph\">To see why Window functions exist, compare them to a standard groupBy:</span>\n<ul>\n<li><strong>groupBy() (Collapses Rows)</strong>: Takes 1,000 employee rows across 5 departments and squashes them down into 5 rows\u2014one average salary per department. You lose the individual employee details unless you join the summary back to the original table.</li>\n<li><strong>Window (Preserves Rows)</strong>: Keeps all 1,000 employee rows, looks across each employee's department, and attaches the department's average salary as a new column right next to each individual employee</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aWBL",
+      "code_hash": "b6940f0aa59767cc8973785c4c58bfba",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>The Three Building Blocks of a Window:</strong></span>\n<span class=\"paragraph\">Whenever you define a Window specification in PySpark, you are answering three questions for each row:</span>\n<ol>\n<li><strong>partitionBy(\"col\")</strong> \u2014 Who are my neighbors?<ul>\n<li>This divides your dataset into independent buckets (just like groupBy)</li>\n<li>Example: partitionBy(\"department\") ensures that Sales employees are only compared to other Sales employees</li>\n<li>Note: Under the hood, this triggers a network shuffle so all rows with the same partition key land on the same executor.</li>\n</ul>\n</li>\n<li><strong>orderBy(\"col\")</strong> \u2014 In what sequence do I look at them?<ul>\n<li>Required when order matters\u2014such as ranking (rank, row_number), looking backward/forward (lag, lead), or running totals</li>\n<li>Example: orderBy(F.desc(\"salary\")) sorts each department from highest paid to lowest paid.</li>\n</ul>\n</li>\n<li><strong>Window Frame (rowsBetween / rangeBetween)</strong> \u2014 How far forward or backward can I see?<ul>\n<li>By default, if you use orderBy, Spark looks from the start of the partition up to the current row (a running total)</li>\n<li>You can narrow or widen this \"lens\" for moving averages\u2014for example, rowsBetween(-2, 0) looks only at the 2 previous rows and the current row</li>\n</ul>\n</li>\n</ol></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MIsd",
+      "code_hash": "5ee70d7987df792c766ea343a3589649",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><ul>\n<li>Because partitionBy shuffles data across the network and orderBy sorts it within each partition, avoid calling Window.partitionBy() with no arguments on a large dataset</li>\n<li>Without a partitionBy key, Spark is forced to pull every single row in your entire cluster onto one single executor to sort them, which is a common cause of OutOfMemoryError crashes</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "IrqS",
+      "code_hash": "4d08b73f87d6874278c948d7968ca6b3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Lpqv",
+      "code_hash": "a33c5612fe25dc042907c12b05c0b742",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "upgv",
+      "code_hash": "22c000c65e0aef985bbebf879fe4ac7f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+-----------+-------------------+-------------------+---+-----+\n|customer_id|           order_ts|            prev_ts|nth|gap_h|\n+-----------+-------------------+-------------------+---+-----+\n|          7|2026-10-01 01:19:41|               NULL|  1| NULL|\n|          7|2026-10-01 03:24:42|2026-10-01 01:19:41|  2|  2.1|\n|          7|2026-10-01 07:16:39|2026-10-01 03:24:42|  3|  3.9|\n|          7|2026-10-01 08:58:07|2026-10-01 07:16:39|  4|  1.7|\n+-----------+-------------------+-------------------+---+-----+\nonly showing top 4 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "WJUG",
+      "code_hash": "a57c75b3bfa4a08f97d092f3b93281e2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Customers with only one order: 2,000\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "pCao",
+      "code_hash": "f66e49339a5204910d09f2ff1de82e0a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wEIy",
+      "code_hash": "dc9b5878df6b8dfe087ee9613bd5317d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wlyU",
+      "code_hash": "9d12bdf1eadf37b252b5acd880db0adb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+----------+-------------+-----------+\n|       day|      revenue|    to_date|\n+----------+-------------+-----------+\n|2026-10-01|1.057973451E7|10579734.51|\n|2026-10-02|1.067773703E7|21257471.54|\n|2026-10-03|1.060164375E7|31859115.29|\n|2026-10-04|1.078728819E7|42646403.48|\n|2026-10-05|   1.058328E7|53229683.48|\n+----------+-------------+-----------+\nonly showing top 5 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "PieA",
+      "code_hash": "45b5372639d0c7365fc42351224d4541",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "GrQN",
+      "code_hash": "fbefc455d837ee02db9495b42dd4a868",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+-----------+----------+-----------+----+\n|   category|product_id|    revenue|rank|\n+-----------+----------+-----------+----+\n|      Books|      P032|  601128.63|   1|\n|      Books|      P007|  543082.68|   2|\n|      Books|      P039|  498723.84|   3|\n|Electronics|      P025|12496945.68|   1|\n|Electronics|      P015|12306010.62|   2|\n|Electronics|      P023|11713390.88|   3|\n|       Home|      P013| 4436495.44|   1|\n|       Home|      P005| 3700873.69|   2|\n|       Home|      P017| 3396304.44|   3|\n|     Sports|      P012| 5362640.64|   1|\n|     Sports|      P030| 5094460.44|   2|\n|     Sports|      P021| 4966446.45|   3|\n+-----------+----------+-----------+----+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Ilkb",
+      "code_hash": "4da674d5b6f81a8878919f2fd86ad471",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+-----------+----------+-------+-----------+\n|customer_id|      name|   city|signup_date|\n+-----------+----------+-------+-----------+\n|          1|Customer 1| Austin| 2025-10-19|\n|          2|Customer 2|   Lima| 2025-02-07|\n|          3|Customer 3| Austin| 2025-11-07|\n|          4|Customer 4| Berlin| 2025-08-08|\n|          5|Customer 5|Nairobi| 2026-03-10|\n+-----------+----------+-------+-----------+\nonly showing top 5 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "mySd",
+      "code_hash": "0813800e3d977b6aa69e6a84b1cbc086",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+--------+-------------------+-----------+----------+--------+-------+-------------------+\n|order_id|           order_ts|customer_id|product_id|quantity| status|         updated_at|\n+--------+-------------------+-----------+----------+--------+-------+-------------------+\n|  280003|2026-10-15 13:19:39|       1609|      P022|       1|   paid|2026-10-15 13:19:39|\n|  280009|2026-10-15 18:03:05|       1053|      P003|       2|shipped|2026-10-15 18:03:05|\n|  280016|2026-10-15 02:29:23|       1206|      P016|       2|   paid|2026-10-15 02:29:23|\n|  280022|2026-10-15 19:02:02|        641|      P040|       4|   paid|2026-10-15 19:02:02|\n|  280046|2026-10-15 21:58:22|       1014|      P040|       1|   paid|2026-10-15 21:58:22|\n+--------+-------------------+-----------+----------+--------+-------+-------------------+\nonly showing top 5 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "vGkK",
+      "code_hash": "c0af7eea58b2e07e8182b7d27228163a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "zmIa",
+      "code_hash": "36a9d64798d91361bcc3a46879c08c10",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+-----------+--------+-------------------+----------+--------+-------+-------------------+-------------+-------+-----------+\n|customer_id|order_id|           order_ts|product_id|quantity| status|         updated_at|         name|   city|signup_date|\n+-----------+--------+-------------------+----------+--------+-------+-------------------+-------------+-------+-----------+\n|       1609|  280003|2026-10-15 13:19:39|      P022|       1|   paid|2026-10-15 13:19:39|Customer 1609| Austin| 2026-07-30|\n|       1053|  280009|2026-10-15 18:03:05|      P003|       2|shipped|2026-10-15 18:03:05|Customer 1053|   Lima| 2026-04-19|\n|       1206|  280016|2026-10-15 02:29:23|      P016|       2|   paid|2026-10-15 02:29:23|Customer 1206| Austin| 2025-12-12|\n|        641|  280022|2026-10-15 19:02:02|      P040|       4|   paid|2026-10-15 19:02:02| Customer 641| Lahore| 2026-07-15|\n|       1014|  280046|2026-10-15 21:58:22|      P040|       1|   paid|2026-10-15 21:58:22|Customer 1014|Nairobi| 2026-06-26|\n+-----------+--------+-------------------+----------+--------+-------+-------------------+-------------+-------+-----------+\nonly showing top 5 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "NOfw",
+      "code_hash": "6eaecb2852195d4677439bf7f26b704e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "jXAc",
+      "code_hash": "c595e7f468b50b9876c3483968999aa6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+-------+-----------+------------------------+\n|   city|customer_id|total_orders_by_customer|\n+-------+-----------+------------------------+\n| Austin|       1206|                     165|\n|Nairobi|        727|                     197|\n|   Lima|       1724|                     172|\n|  Osaka|       1079|                     145|\n|Nairobi|       1353|                     174|\n+-------+-----------+------------------------+\nonly showing top 5 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "mSxP",
+      "code_hash": "dbda425637ee40ef40d6960c371ad3f1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "IZEX",
+      "code_hash": "6b425aa711aa6c344564a7da969ec436",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+-------+-----------+------------------------+----+\n|   city|customer_id|total_orders_by_customer|rank|\n+-------+-----------+------------------------+----+\n| Austin|       1745|                     187|   1|\n| Austin|        104|                     187|   1|\n| Berlin|        703|                     328|   1|\n| Lahore|        178|                     366|   1|\n|   Lima|        414|                     292|   1|\n|Nairobi|        607|                     312|   1|\n|  Osaka|        937|                     306|   1|\n+-------+-----------+------------------------+----+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "UFLA",
+      "code_hash": "1cdd2d366347c5adc519849ec43cb252",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"spark-sql\">Spark SQL</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RCUM",
+      "code_hash": "6f41eabdbbf870fd21b555b551f2a937",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ynmH",
+      "code_hash": "6ab33e92e5495719901efeee166b74b8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+---------+--------------+-----------+\n|namespace|     tableName|isTemporary|\n+---------+--------------+-----------+\n|         |customers_view|       true|\n|         |   orders_view|       true|\n|         | products_view|       true|\n+---------+--------------+-----------+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "NBGo",
+      "code_hash": "0f94b6341e8a76875dc5265d4cebd33c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "eooq",
+      "code_hash": "c4eabc47357a5a34c96f01e753ce257f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+-------+------+--------+\n|   city|orders| revenue|\n+-------+------+--------+\n| Berlin| 54509|30248212|\n| Austin| 52169|28911708|\n|Nairobi| 51189|28588814|\n|  Osaka| 51273|28408985|\n|   Lima| 47555|26476245|\n| Lahore| 47021|26265926|\n+-------+------+--------+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "ChmK",
+      "code_hash": "12127ff634063d5003190606e6fd2580",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h5 id=\"use-both-the-sataframe-api-and-spark-sql-together\">Use both the Sataframe API and Spark SQL together</h5></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "KdvC",
+      "code_hash": "37568072bc642cd5d15de5229642daa0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+-------+------+--------+---------+\n|   city|orders| revenue|share_pct|\n+-------+------+--------+---------+\n| Berlin| 54509|30248212|       18|\n| Austin| 52169|28911708|       17|\n|Nairobi| 51189|28588814|       17|\n|  Osaka| 51273|28408985|       17|\n|   Lima| 47555|26476245|       16|\n| Lahore| 47021|26265926|       16|\n+-------+------+--------+---------+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "vkvV",
+      "code_hash": "da5c48e151641cd7398fdb0ac62f36a5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+-------+------+\n| status|     n|\n+-------+------+\n|   paid|240310|\n|shipped| 80486|\n+-------+------+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "EKSN",
+      "code_hash": "d0f0f74135e82ea29506aca1746bba34",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+-------+\n|   city|\n+-------+\n| Berlin|\n| Austin|\n|Nairobi|\n|  Osaka|\n+-------+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "tasN",
+      "code_hash": "d3c32d7c67831c63237e9af01f9157cc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "== Physical Plan ==\nAdaptiveSparkPlan isFinalPlan=false\n+- Sort [revenue#3037 DESC NULLS LAST], true, 0\n   +- Exchange rangepartitioning(revenue#3037 DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=6065]\n      +- HashAggregate(keys=[city#185], functions=[count(1), sum(revenue#3038)])\n         +- Exchange hashpartitioning(city#185, 8), ENSURE_REQUIREMENTS, [plan_id=6062]\n            +- HashAggregate(keys=[city#185], functions=[partial_count(1), partial_sum(revenue#3038)])\n               +- Project [revenue#3038, city#185]\n                  +- BroadcastHashJoin [customer_id#178], [customer_id#183], Inner, BuildRight, false, false\n                     :- Project [customer_id#178, cast((cast(quantity#180 as double) * price#190) as decimal(20,2)) AS revenue#3038]\n                     :  +- BroadcastHashJoin [product_id#179], [product_id#187], Inner, BuildRight, false, false\n                     :     :- Project [customer_id#178, product_id#179, quantity#180]\n                     :     :  +- Filter (((((isnotnull(quantity#180) AND isnotnull(status#181)) AND (quantity#180 > 0)) AND NOT (status#181 = refunded)) AND isnotnull(product_id#179)) AND isnotnull(customer_id#178))\n                     :     :     +- FileScan csv [customer_id#178,product_id#179,quantity#180,status#181] Batched: false, DataFilters: [isnotnull(quantity#180), isnotnull(status#181), (quantity#180 > 0), NOT (status#181 = refunded),..., Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/raw/orders], PartitionFilters: [], PushedFilters: [IsNotNull(quantity), IsNotNull(status), GreaterThan(quantity,0), Not(EqualTo(status,refunded)), ..., ReadSchema: struct<customer_id:int,product_id:string,quantity:int,status:string>\n                     :     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=6051]\n                     :        +- Filter isnotnull(product_id#187)\n                     :           +- FileScan json [product_id#187,price#190] Batched: false, DataFilters: [isnotnull(product_id#187)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/raw/products.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(product_id)], ReadSchema: struct<product_id:string,price:double>\n                     +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, true] as bigint)),false), [plan_id=6057]\n                        +- HashAggregate(keys=[customer_id#183, city#185], functions=[])\n                           +- Exchange hashpartitioning(customer_id#183, city#185, 8), ENSURE_REQUIREMENTS, [plan_id=6054]\n                              +- HashAggregate(keys=[customer_id#183, city#185], functions=[])\n                                 +- Filter isnotnull(customer_id#183)\n                                    +- FileScan csv [customer_id#183,city#185] Batched: false, DataFilters: [isnotnull(customer_id#183)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/raw/customers.csv], PartitionFilters: [], PushedFilters: [IsNotNull(customer_id)], ReadSchema: struct<customer_id:int,city:string>\n\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "SXvM",
+      "code_hash": "34395b6c023a48146a9d96146bbc5a0a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"user-defined-functions\">User Defined Functions</h3>\n<span class=\"paragraph\">Not recommended unless absolutely needed</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "CFll",
+      "code_hash": "e3708aa9c6dc42eaa7ec3d15ca06c1ab",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wbrJ",
+      "code_hash": "fee085352d7a5ea332527f809558a586",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "viyg",
+      "code_hash": "9c65e39e1ac93a122c9dda058082b2bc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "GbuD",
+      "code_hash": "88d9ae71d4f18e590fea3d503fd05b18",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bHhy",
+      "code_hash": "bcc8d076a94dd9f55d4e9cb71eeac1f3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "\r[Stage 223:>                                                        (0 + 2) / 2]\r\r                                                                                \r",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "python udf: 0.95s [('high', 2400000), ('low', 150000), ('mid', 450000)]\nbuilt-in: 0.10s [('high', 2400000), ('low', 150000), ('mid', 450000)]\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "ctlq",
+      "code_hash": "d0b9582c54c648203b6fa3e284ca49d5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "== Physical Plan ==\n*(2) Project [id#3295L, price#3296, pythonUDF0#3317 AS band#3316]\n+- ArrowEvalPython [band(price#3296)#3315], [pythonUDF0#3317], 101\n   +- *(1) Project [id#3295L, (cast((id#3295L % 1000) as double) + 0.99) AS price#3296]\n      +- *(1) Range (0, 3000000, step=1, splits=2)\n\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "NtNR",
+      "code_hash": "375cc39a104c01bbd0aebcb5e8cf72e1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nebC",
+      "code_hash": "dbd12fc300698635d75faf0618618cf6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZsHO",
+      "code_hash": "8d65645d9d9157c13381f08a2d543c6b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+------------+\n|        name|\n+------------+\n|Ada Lovelace|\n|Allen Turing|\n|        NULL|\n+------------+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "HNXk",
+      "code_hash": "bff5e4a7d91f3d15b9fdd47d831b9dfa",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+------------+--------+\n|        name|initials|\n+------------+--------+\n|Ada Lovelace|      AL|\n|Allen Turing|      AT|\n|        NULL|    NULL|\n+------------+--------+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "bhgI",
+      "code_hash": "14056bf91f4dc563bc0a93c276fdc097",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"nulls-and-duplicates\">Nulls and Duplicates</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DlKN",
+      "code_hash": "78013e0023e2189743976e426afb2bb4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+--------+--------+-----------+----------+--------+------+----------+\n|order_id|order_ts|customer_id|product_id|quantity|status|updated_at|\n+--------+--------+-----------+----------+--------+------+----------+\n|       0|       0|       6505|         0|       0|     0|         0|\n+--------+--------+-----------+----------+--------+------+----------+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "iFMf",
+      "code_hash": "32b53007eba3e27bda070c80228779e5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Total rows: \t\t\t322,300\nDistinct rows: \t\t\t321,500\nDistinct order IDs: \t320,000\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "QYfb",
+      "code_hash": "405358bfb5a85f02722fb741beb7b936",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"data-cleaning\">Data Cleaning</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qJXu",
+      "code_hash": "58e73acab918a28d41bb64d5c26d60d2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "LdJG",
+      "code_hash": "8e93ab7e866e5bca997801bde90430b1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "fOSF",
+      "code_hash": "8acf8fc910f6ea0f82d4666b2f47cc9c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "gZOs",
+      "code_hash": "cd607188490f3d59105d9c226d499cd0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"apply-the-cleaning-function\">Apply the cleaning function</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wtAr",
+      "code_hash": "c9d0ac641956d4ed1b20b475bed6584c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "good: 309,185, Unique: 309,185\n+---------------+-----+\n|  reject_reason|count|\n+---------------+-----+\n|unknown_product| 7654|\n|   bad_quantity| 3161|\n+---------------+-----+\n\n+--------+------+\n|  status| count|\n+--------+------+\n|    paid|230502|\n|refunded|  1431|\n| shipped| 77252|\n+--------+------+\n\ncustomers: 2,000\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "SQfX",
+      "code_hash": "a6eb77cb9e886acb03f9ef6a8986d74b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"write-clean-data-to-data-lake\">Write clean data to data-lake</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "HRKw",
+      "code_hash": "b2dd377b2f7f047162714bf1ac9ce24b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "written: 309,185, rejected: 10,815\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "MYoQ",
+      "code_hash": "d52a7a6e5ddc13552cb8787687cf5ba6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h4 id=\"read-from-data-lake\">Read from data-lake</h4></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BzwM",
+      "code_hash": "095cd5efc6b13b2779a90b69a83e996b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "root\n |-- product_id: string (nullable = true)\n |-- order_id: long (nullable = true)\n |-- order_ts: timestamp (nullable = true)\n |-- customer_id: integer (nullable = true)\n |-- quantity: integer (nullable = true)\n |-- status: string (nullable = true)\n |-- updated_at: timestamp (nullable = true)\n |-- order_date: date (nullable = true)\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "nSRe",
+      "code_hash": "0107ee2ab8efececc387941216f95887",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "One day large orders: 5,547\n\n== Physical Plan ==\n*(1) Filter (isnotnull(quantity#3611) AND (quantity#3611 >= 3))\n+- *(1) ColumnarToRow\n   +- FileScan parquet [product_id#3607,order_id#3608L,order_ts#3609,customer_id#3610,quantity#3611,status#3612,updated_at#3613,order_date#3614] Batched: true, DataFilters: [isnotnull(quantity#3611), (quantity#3611 >= 3)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/lake/orders], PartitionFilters: [isnotnull(order_date#3614), (order_date#3614 = 2026-10-03)], PushedFilters: [IsNotNull(quantity), GreaterThanOrEqual(quantity,3)], ReadSchema: struct<product_id:string,order_id:bigint,order_ts:timestamp,customer_id:int,quantity:int,status:s...\n\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "TmyF",
+      "code_hash": "2ba623566708494be5d6077d41bbd073",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h4 id=\"lazy-evaluation\">lazy evaluation</h4></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "tbSj",
+      "code_hash": "11486a8b1dd95ab1fc94263188eee884",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Building the plan: 0.013s\nRunning it: 0.232s, 4 categories\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "lPrT",
+      "code_hash": "f54719acd0aca1e9664eeb76da5c43f4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "== Parsed Logical Plan ==\n'Aggregate ['category], ['category, 'round('sum('revenue), 0) AS revenue#3629]\n+- Project [product_id#179, order_id#176L, order_ts#177, customer_id#178, quantity#180, status#181, updated_at#182, name#188, category#189, price#190, (cast(quantity#180 as double) * price#190) AS revenue#3628]\n   +- Project [product_id#179, order_id#176L, order_ts#177, customer_id#178, quantity#180, status#181, updated_at#182, name#188, category#189, price#190]\n      +- Join Inner, (product_id#179 = product_id#187)\n         :- Filter (quantity#180 > 0)\n         :  +- Relation [order_id#176L,order_ts#177,customer_id#178,product_id#179,quantity#180,status#181,updated_at#182] csv\n         +- ResolvedHint (strategy=broadcast)\n            +- Relation [product_id#187,name#188,category#189,price#190] json\n\n== Analyzed Logical Plan ==\ncategory: string, revenue: double\nAggregate [category#189], [category#189, round(sum(revenue#3628), 0) AS revenue#3629]\n+- Project [product_id#179, order_id#176L, order_ts#177, customer_id#178, quantity#180, status#181, updated_at#182, name#188, category#189, price#190, (cast(quantity#180 as double) * price#190) AS revenue#3628]\n   +- Project [product_id#179, order_id#176L, order_ts#177, customer_id#178, quantity#180, status#181, updated_at#182, name#188, category#189, price#190]\n      +- Join Inner, (product_id#179 = product_id#187)\n         :- Filter (quantity#180 > 0)\n         :  +- Relation [order_id#176L,order_ts#177,customer_id#178,product_id#179,quantity#180,status#181,updated_at#182] csv\n         +- ResolvedHint (strategy=broadcast)\n            +- Relation [product_id#187,name#188,category#189,price#190] json\n\n== Optimized Logical Plan ==\nAggregate [category#189], [category#189, round(sum(revenue#3628), 0) AS revenue#3629]\n+- Project [category#189, (cast(quantity#180 as double) * price#190) AS revenue#3628]\n   +- Join Inner, (product_id#179 = product_id#187), rightHint=(strategy=broadcast)\n      :- Project [product_id#179, quantity#180]\n      :  +- Filter ((isnotnull(quantity#180) AND (quantity#180 > 0)) AND isnotnull(product_id#179))\n      :     +- Relation [order_id#176L,order_ts#177,customer_id#178,product_id#179,quantity#180,status#181,updated_at#182] csv\n      +- Project [product_id#187, category#189, price#190]\n         +- Filter isnotnull(product_id#187)\n            +- Relation [product_id#187,name#188,category#189,price#190] json\n\n== Physical Plan ==\nAdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   ResultQueryStage 2\n   +- *(3) HashAggregate(keys=[category#189], functions=[sum(revenue#3628)], output=[category#189, revenue#3629])\n      +- AQEShuffleRead coalesced\n         +- ShuffleQueryStage 1\n            +- Exchange hashpartitioning(category#189, 8), ENSURE_REQUIREMENTS, [plan_id=9898]\n               +- *(2) HashAggregate(keys=[category#189], functions=[partial_sum(revenue#3628)], output=[category#189, sum#3643])\n                  +- *(2) Project [category#189, (cast(quantity#180 as double) * price#190) AS revenue#3628]\n                     +- *(2) BroadcastHashJoin [product_id#179], [product_id#187], Inner, BuildRight, false, false\n                        :- *(2) Filter ((isnotnull(quantity#180) AND (quantity#180 > 0)) AND isnotnull(product_id#179))\n                        :  +- FileScan csv [product_id#179,quantity#180] Batched: false, DataFilters: [isnotnull(quantity#180), (quantity#180 > 0), isnotnull(product_id#179)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/raw/orders], PartitionFilters: [], PushedFilters: [IsNotNull(quantity), GreaterThan(quantity,0), IsNotNull(product_id)], ReadSchema: struct<product_id:string,quantity:int>\n                        +- BroadcastQueryStage 0\n                           +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=9846]\n                              +- *(1) Filter isnotnull(product_id#187)\n                                 +- FileScan json [product_id#187,category#189,price#190] Batched: false, DataFilters: [isnotnull(product_id#187)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/raw/products.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(product_id)], ReadSchema: struct<product_id:string,category:string,price:double>\n+- == Initial Plan ==\n   HashAggregate(keys=[category#189], functions=[sum(revenue#3628)], output=[category#189, revenue#3629])\n   +- Exchange hashpartitioning(category#189, 8), ENSURE_REQUIREMENTS, [plan_id=9824]\n      +- HashAggregate(keys=[category#189], functions=[partial_sum(revenue#3628)], output=[category#189, sum#3643])\n         +- Project [category#189, (cast(quantity#180 as double) * price#190) AS revenue#3628]\n            +- BroadcastHashJoin [product_id#179], [product_id#187], Inner, BuildRight, false, false\n               :- Filter ((isnotnull(quantity#180) AND (quantity#180 > 0)) AND isnotnull(product_id#179))\n               :  +- FileScan csv [product_id#179,quantity#180] Batched: false, DataFilters: [isnotnull(quantity#180), (quantity#180 > 0), isnotnull(product_id#179)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/raw/orders], PartitionFilters: [], PushedFilters: [IsNotNull(quantity), GreaterThan(quantity,0), IsNotNull(product_id)], ReadSchema: struct<product_id:string,quantity:int>\n               +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=9819]\n                  +- Filter isnotnull(product_id#187)\n                     +- FileScan json [product_id#187,category#189,price#190] Batched: false, DataFilters: [isnotnull(product_id#187)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/raw/products.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(product_id)], ReadSchema: struct<product_id:string,category:string,price:double>\n\nNone\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "KoaX",
+      "code_hash": "96c43aaf3494e762bf35e91de53b633c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\nno cache, 1st: 0.40s, 311,898\n\nno cache, 2nd: 0.33s, 311,898\n\ncached, 1st: 0.56s 311,898\n\ncached, 2nd: 0.04s 311,898\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "eLzN",
+      "code_hash": "f60313a979c281f46226cc34f3ce9f90",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"narrow-and-wide-operations-in-spark\">Narrow and Wide Operations in Spark</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "JHzP",
+      "code_hash": "d8173fe951a9ea858e06e23211b7675f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"narrow-operations-vs-wide-operations-in-pyspark\">Narrow Operations vs Wide Operations in PySpark</h1>\n<span class=\"paragraph\">In PySpark, transformations are classified into two types based on how data is distributed across partitions:</span>\n<ul>\n<li><strong>Narrow Transformations</strong></li>\n<li><strong>Wide Transformations</strong></li>\n</ul>\n<span class=\"paragraph\">Understanding the difference helps us understand how Spark processes data and optimize Spark jobs.</span>\n<hr />\n<h2 id=\"1-narrow-transformations\">1. Narrow Transformations</h2>\n<span class=\"paragraph\">A <strong>Narrow Transformation</strong> is an operation where each output partition depends on data from only <strong>one</strong> input partition.</span>\n<ul>\n<li>Data does not need to move between partitions.</li>\n<li>No shuffle is required.</li>\n<li>Generally faster and more efficient.</li>\n<li>Multiple narrow transformations can be combined into a single stage through pipelining.</li>\n</ul>\n<h3 id=\"examples\">Examples</h3>\n<ul>\n<li><code>filter()</code></li>\n<li><code>map()</code></li>\n<li><code>flatMap()</code></li>\n<li><code>select()</code></li>\n<li><code>withColumn()</code></li>\n</ul>\n<h3 id=\"example\">Example</h3>\n<div class=\"language-python codehilite\"><pre><span></span><code><span class=\"c1\"># Create a DataFrame</span>\n<span class=\"n\">df</span> <span class=\"o\">=</span> <span class=\"n\">spark</span><span class=\"o\">.</span><span class=\"n\">createDataFrame</span><span class=\"p\">(</span>\n    <span class=\"p\">[(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"s2\">\"John\"</span><span class=\"p\">),</span> <span class=\"p\">(</span><span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"s2\">\"Alice\"</span><span class=\"p\">),</span> <span class=\"p\">(</span><span class=\"mi\">3</span><span class=\"p\">,</span> <span class=\"s2\">\"Bob\"</span><span class=\"p\">)],</span>\n    <span class=\"p\">[</span><span class=\"s2\">\"id\"</span><span class=\"p\">,</span> <span class=\"s2\">\"name\"</span><span class=\"p\">],</span>\n<span class=\"p\">)</span>\n\n<span class=\"c1\"># Narrow transformation</span>\n<span class=\"n\">filtered_df</span> <span class=\"o\">=</span> <span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">filter</span><span class=\"p\">(</span><span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">id</span> <span class=\"o\">&gt;</span> <span class=\"mi\">1</span><span class=\"p\">)</span>\n\n<span class=\"n\">filtered_df</span><span class=\"o\">.</span><span class=\"n\">show</span><span class=\"p\">()</span>\n</code></pre></div>\n<h3 id=\"explanation\">Explanation</h3>\n<span class=\"paragraph\">The <code>filter()</code> operation processes each partition independently. It does not need data from other partitions.</span>\n<span class=\"paragraph\">Therefore, no data shuffling is required.</span>\n<hr />\n<h2 id=\"2-wide-transformations\">2. Wide Transformations</h2>\n<span class=\"paragraph\">A <strong>Wide Transformation</strong> is an operation where an output partition depends on data from <strong>multiple</strong> input partitions.</span>\n<ul>\n<li>Data may need to move across different partitions.</li>\n<li>Requires a shuffle operation.</li>\n<li>Generally slower than narrow transformations.</li>\n<li>Usually creates a new stage in the Spark execution plan.</li>\n<li>Involves network and disk I/O during shuffling.</li>\n</ul>\n<h3 id=\"examples_1\">Examples</h3>\n<ul>\n<li><code>groupBy()</code></li>\n<li><code>groupByKey()</code></li>\n<li><code>reduceByKey()</code></li>\n<li><code>distinct()</code></li>\n<li><code>join()</code> (in typical shuffle-based execution)</li>\n<li><code>orderBy()</code></li>\n<li><code>repartition()</code></li>\n</ul>\n<h3 id=\"example_1\">Example</h3>\n<div class=\"language-python codehilite\"><pre><span></span><code><span class=\"c1\"># Create a DataFrame</span>\n<span class=\"n\">df</span> <span class=\"o\">=</span> <span class=\"n\">spark</span><span class=\"o\">.</span><span class=\"n\">createDataFrame</span><span class=\"p\">(</span>\n    <span class=\"p\">[</span>\n        <span class=\"p\">(</span><span class=\"s2\">\"IT\"</span><span class=\"p\">,</span> <span class=\"mi\">50000</span><span class=\"p\">),</span>\n        <span class=\"p\">(</span><span class=\"s2\">\"HR\"</span><span class=\"p\">,</span> <span class=\"mi\">40000</span><span class=\"p\">),</span>\n        <span class=\"p\">(</span><span class=\"s2\">\"IT\"</span><span class=\"p\">,</span> <span class=\"mi\">60000</span><span class=\"p\">),</span>\n        <span class=\"p\">(</span><span class=\"s2\">\"HR\"</span><span class=\"p\">,</span> <span class=\"mi\">45000</span><span class=\"p\">),</span>\n    <span class=\"p\">],</span>\n    <span class=\"p\">[</span><span class=\"s2\">\"department\"</span><span class=\"p\">,</span> <span class=\"s2\">\"salary\"</span><span class=\"p\">],</span>\n<span class=\"p\">)</span>\n\n<span class=\"c1\"># Wide transformation</span>\n<span class=\"n\">result_df</span> <span class=\"o\">=</span> <span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">groupBy</span><span class=\"p\">(</span><span class=\"s2\">\"department\"</span><span class=\"p\">)</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">(</span><span class=\"s2\">\"salary\"</span><span class=\"p\">)</span>\n\n<span class=\"n\">result_df</span><span class=\"o\">.</span><span class=\"n\">show</span><span class=\"p\">()</span>\n</code></pre></div>\n<h3 id=\"explanation_1\">Explanation</h3>\n<span class=\"paragraph\">The <code>groupBy()</code> operation groups records based on the department.</span>\n<span class=\"paragraph\">Records belonging to the same department may exist in different partitions. Spark needs to bring these records together through a shuffle operation before calculating the sum.</span>\n<span class=\"paragraph\">Therefore, <code>groupBy()</code> is a wide transformation.</span>\n<hr />\n<h2 id=\"3-difference-between-narrow-and-wide-transformations\">3. Difference Between Narrow and Wide Transformations</h2>\n<table>\n<thead>\n<tr>\n<th style=\"text-align: left;\">Feature</th>\n<th style=\"text-align: left;\">Narrow Transformation</th>\n<th style=\"text-align: left;\">Wide Transformation</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: left;\"><strong>Data dependency</strong></td>\n<td style=\"text-align: left;\">One input partition</td>\n<td style=\"text-align: left;\">Multiple input partitions</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Data shuffling</strong></td>\n<td style=\"text-align: left;\">Not required</td>\n<td style=\"text-align: left;\">Usually required</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Performance</strong></td>\n<td style=\"text-align: left;\">Generally faster</td>\n<td style=\"text-align: left;\">Generally slower</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Network communication</strong></td>\n<td style=\"text-align: left;\">Minimal</td>\n<td style=\"text-align: left;\">Often required</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Stage creation</strong></td>\n<td style=\"text-align: left;\">Can be pipelined within a stage</td>\n<td style=\"text-align: left;\">Usually creates a stage boundary</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Examples</strong></td>\n<td style=\"text-align: left;\"><code>filter()</code>, <code>map()</code>, <code>select()</code></td>\n<td style=\"text-align: left;\"><code>groupBy()</code>, <code>distinct()</code>, <code>repartition()</code></td>\n</tr>\n</tbody>\n</table>\n<hr />\n<h2 id=\"4-visual-understanding\">4. Visual Understanding</h2>\n<h3 id=\"narrow-transformation\">Narrow Transformation</h3>\n<span class=\"paragraph\">Each input partition contributes to only one corresponding output partition.</span>\n<div class=\"language-text codehilite\"><pre><span></span><code>Input Partitions       Output Partitions\n\nPartition 1  -------&gt;  Partition 1\n\nPartition 2  -------&gt;  Partition 2\n\nPartition 3  -------&gt;  Partition 3\n</code></pre></div>\n<h3 id=\"wide-transformation\">Wide Transformation</h3>\n<span class=\"paragraph\">Data from multiple input partitions may be redistributed to create output partitions.</span>\n<div class=\"language-text codehilite\"><pre><span></span><code>Input Partitions       Shuffle        Output Partitions\n\nPartition 1  ----\\\n                  \\\nPartition 2  -------&gt;  SHUFFLE  -----&gt; Partition 1\n\nPartition 3  ------/             -----&gt; Partition 2\n</code></pre></div>\n<hr />\n<h2 id=\"5-key-takeaway\">5. Key Takeaway</h2>\n<ul>\n<li><strong>Narrow Transformation:</strong> Data processing happens independently within partitions, without requiring a shuffle.</li>\n<li><strong>Wide Transformation:</strong> Data may need to move across partitions, requiring a shuffle.</li>\n</ul>\n<blockquote>\n<span class=\"paragraph\"><strong>Remember:</strong></span>\n</blockquote>\n<ul>\n<li>Narrow transformations are generally more efficient because they avoid shuffling data across the cluster.</li>\n<li>Wide transformations are generally more expensive because shuffling involves network communication, serialization, and potentially disk I/O.</li>\n<li>As a PySpark developer, try to minimize unnecessary wide transformations to improve Spark application performance.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "elJp",
+      "code_hash": "ebb63c8a579a37332e745121727323a3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Partitions after read: 2\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "EyBw",
+      "code_hash": "8e2f90baed7bb7bc3c01647217fbd225",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "shuffle partitions 8: 8 partitions, 0.21s\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "\r[Stage 373:===================>                                  (72 + 2) / 200]\r\r[Stage 373:==========================>                           (98 + 2) / 200]\r\r[Stage 373:=================================>                   (126 + 2) / 200]\r\r[Stage 373:=======================================>             (150 + 2) / 200]\r\r[Stage 373:==============================================>      (174 + 2) / 200]\r\r                                                                                \r",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "shuffle partitions 200: 200 partitions, 1.75s\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "MrKo",
+      "code_hash": "d65bb4e603676e96b664356cf2bdbca0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "One day: 2 \nrepartition(4): 4 \ncoalesce(1): 1\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "ngkg",
+      "code_hash": "8ff7095449ca1f66504e430c19e06fc0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"incremental-loads-and-upserts\">Incremental Loads and Upserts</h3>\n<ul>\n<li><em>Upsert</em>: Insert new and and update existing records</li>\n<li><em>Incremental load</em>: Add incremental records and not replace the entire data</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BNjl",
+      "code_hash": "3d2b217e4f2afc544f8b59ccacbdde0a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "files: 16\nalready loaded: 16\nnew: 0\nNothing to do\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "zLYB",
+      "code_hash": "879d42ee474756a3d2d27c9dcb372112",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>[\n &quot;data/raw/orders/orders_2026-10-01.csv&quot;,\n &quot;data/raw/orders/orders_2026-10-02.csv&quot;,\n &quot;data/raw/orders/orders_2026-10-03.csv&quot;,\n &quot;data/raw/orders/orders_2026-10-04.csv&quot;,\n &quot;data/raw/orders/orders_2026-10-05.csv&quot;,\n &quot;data/raw/orders/orders_2026-10-06.csv&quot;,\n &quot;data/raw/orders/orders_2026-10-07.csv&quot;,\n &quot;data/raw/orders/orders_2026-10-08.csv&quot;,\n &quot;data/raw/orders/orders_2026-10-09.csv&quot;,\n &quot;data/raw/orders/orders_2026-10-10.csv&quot;,\n &quot;data/raw/orders/orders_2026-10-11.csv&quot;,\n &quot;data/raw/orders/orders_2026-10-12.csv&quot;,\n &quot;data/raw/orders/orders_2026-10-13.csv&quot;,\n &quot;data/raw/orders/orders_2026-10-14.csv&quot;,\n &quot;data/raw/orders/orders_2026-10-15.csv&quot;,\n &quot;data/raw/orders/orders_2026-10-16.csv&quot;\n]</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ofkl",
+      "code_hash": "7b8d7d360061914b40faea696e3b216b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h4 id=\"data-quality-checks\">Data Quality checks</h4></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "jaBo",
+      "code_hash": "0d903a28397cf34de1c00a6b0eb0d30c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "YCKg",
+      "code_hash": "db723d0f6925656d233c037b773ca617",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TzTD",
+      "code_hash": "0f41036a7bbe2716e996041f1f4b5d73",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "PASS not empty 309051 rows\nPASS unique order_id 0 duplicates\nPASS required not null 0 rows\nPASS quantity positive 0 rows\nPASS known status 0 rows\nPASS product exists 0 orphans\nLatest Order: 2026-10-16 23:59:59\nQUALITY GATE: PASSED\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "WyQu",
+      "code_hash": null,
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+x-spark: &spark
+  image: apache/spark:4.3.0-python3
+  volumes:
+    - ./data:/opt/spark/data
+    - ./notebooks:/opt/spark/notebooks
+    - ./scripts:/opt/spark/scripts
+    - ./__marimo__:/opt/spark/__marimo__
+
+services:
+  spark-master:
+    <<: *spark
+    container_name: spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    ports:
+      - "8080:8080"   # master UI
+
+  spark-worker:
+    <<: *spark
+    container_name: spark-worker
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    environment:
+      SPARK_WORKER_CORES: 2
+      SPARK_WORKER_MEMORY: 3g
+    depends_on:
+      - spark-master
+    ports:
+      - "8081:8081"   # worker UI
+
+  spark-connect:
+    <<: *spark
+    container_name: spark-connect
+    command: >
+      /opt/spark/bin/spark-submit
+      --class org.apache.spark.sql.connect.service.SparkConnectServer
+      --master spark://spark-master:7077
+      --conf spark.driver.host=spark-connect
+      --conf spark.cores.max=1
+      --conf spark.executor.memory=2g
+      --conf spark.sql.warehouse.dir=/opt/spark/data/warehouse
+    depends_on:
+      - spark-master
+      - spark-worker
+    ports:
+      - "15002:15002" # Spark Connect
+      - "4040:4040"   # Connect application UI
+
+  pyspark-rdd:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pyspark-rdd-marimo:4.3.0
+    container_name: pyspark-rdd
+    volumes:
+      - ./data:/opt/spark/data
+      - ./notebooks:/opt/spark/notebooks
+      - ./scripts:/opt/spark/scripts
+      - ./__marimo__:/opt/spark/__marimo__
+    depends_on:
+      - spark-master
+      - spark-worker
+    ports:
+      - "2718:2718"   # marimo notebook UI

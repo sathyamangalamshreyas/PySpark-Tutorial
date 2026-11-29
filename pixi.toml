@@ -1,0 +1,19 @@
+[workspace]
+authors = ["Shreyas Sathyamangalam <sathyamangalamshreyas@gmail.com>"]
+channels = ['conda-forge']
+name = "pyspark_tutorial"
+platforms = ['osx-arm64']
+version = "0.1.0"
+exclude-newer = "7d"
+
+[tasks]
+
+[dependencies]
+python = "3.13.*"
+numpy = ">=2.5.4,<3"
+pandas = ">=3.1.1,<4"
+pyarrow = ">=26.0.1,<27"
+marimo = ">=0.25.1,<0.26"
+
+[pypi-dependencies]
+pyspark-client = "==4.3.0"
